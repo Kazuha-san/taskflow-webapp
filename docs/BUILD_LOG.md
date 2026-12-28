@@ -9,3 +9,4 @@
 - Day 7: **Create and list** (skipped) CI still failing after 3 attempts
 - Day 8: **Read, update, delete** (skipped) CI still failing after 3 attempts
 - Day 9: **Validation** (skipped) CI still failing after 3 attempts
+- Day 10: **Filters and stats** (skipped) CI still failing after 3 attempts
