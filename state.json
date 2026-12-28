@@ -1,5 +1,14 @@
 {
-  "day": 4,
+  "open": {
+    "day": 5,
+    "task": "Add SQLite access with the stdlib sqlite3 module. DB path comes from env var TASKS_DB (default tasks.db), read at call time. Provide init_db() and get_conn().",
+    "write": [
+      "backend/db.py",
+      "backend/test_db.py"
+    ],
+    "error": "bapp/taskflow-webapp/backend/test_db.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_db.py:6: in <module>\n    from backend import db\nE   ModuleNotFoundError: No module named 'backend'\n=============================== warnings summary ===============================\n../../../../../../opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/testclient.py:1\n  /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nERROR test_db.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 warning, 1 error in 0.39s\n"
+  },
+  "day": 5,
   "startedAt": "2026-12-28T21:31:03.950Z",
   "log": [
     {
@@ -37,6 +46,12 @@
       "model": "openai/gpt-oss-120b",
       "fixed": false,
       "tokens": 3067
+    },
+    {
+      "day": 5,
+      "title": "Database layer",
+      "status": "skipped",
+      "note": "CI still failing after 3 attempts"
     }
   ]
 }
