@@ -7,3 +7,4 @@
 - Day 5: **Database layer** (skipped) CI still failing after 3 attempts
 - Day 6: **Data models** (skipped) CI still failing after 3 attempts
 - Day 7: **Create and list** (skipped) CI still failing after 3 attempts
+- Day 8: **Read, update, delete** (skipped) CI still failing after 3 attempts
