@@ -10,3 +10,4 @@
 - Day 8: **Read, update, delete** (skipped) CI still failing after 3 attempts
 - Day 9: **Validation** (skipped) CI still failing after 3 attempts
 - Day 10: **Filters and stats** (skipped) CI still failing after 3 attempts
+- Day 11: **HTML structure** (done) HTML structure [3976 tokens]

@@ -1,21 +1,5 @@
 {
-  "open": {
-    "day": 10,
-    "task": "Add SQLite access with the stdlib sqlite3 module. DB path comes from env var TASKS_DB (default tasks.db), read at call time. Provide init_db() and get_conn(). AND Add Pydantic models TaskIn, TaskUpdate, TaskOut matching the contract. AND Add POST /api/tasks and GET /api/tasks. Call init_db() so tests work without a startup event. AND Add GET, PATCH and DELETE /api/tasks/{id} with 404 handling. Keep existing endpoints. AND Add validation: non-empty title, max lengths, allowed priority and status values, valid due date. AND Add ?status= and ?priority= filters and GET /api/stats with counts by status. Keep existing endpoints.",
-    "write": [
-      "backend/db.py",
-      "backend/test_db.py",
-      "backend/models.py",
-      "backend/test_models.py",
-      "backend/main.py",
-      "backend/test_create.py",
-      "backend/test_crud.py",
-      "backend/test_validation.py",
-      "backend/test_filters.py"
-    ],
-    "error": "thon/3.12.16/x64/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_validation.py:3: in <module>\n    from backend.main import app\nE   ModuleNotFoundError: No module named 'backend'\n=============================== warnings summary ===============================\n../../../../../../opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/testclient.py:1\n  /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nERROR test_create.py\nERROR test_crud.py\nERROR test_db.py\nERROR test_filters.py\nERROR test_health.py\nERROR test_models.py\nERROR test_validation.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 7 errors during collection !!!!!!!!!!!!!!!!!!!!\n1 warning, 7 errors in 0.48s\n"
-  },
-  "day": 10,
+  "day": 11,
   "startedAt": "2026-12-28T21:31:03.950Z",
   "log": [
     {
@@ -89,6 +73,15 @@
       "title": "Filters and stats",
       "status": "skipped",
       "note": "CI still failing after 3 attempts"
+    },
+    {
+      "day": 11,
+      "title": "HTML structure",
+      "note": "HTML structure",
+      "status": "done",
+      "model": "openai/gpt-oss-120b",
+      "fixed": false,
+      "tokens": 3976
     }
   ]
 }
