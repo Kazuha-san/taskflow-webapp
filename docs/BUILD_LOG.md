@@ -5,3 +5,4 @@
 - Day 3: **API design** (done) API design [2373 tokens]
 - Day 4: **Backend skeleton** (done) Backend skeleton [3067 tokens]
 - Day 5: **Database layer** (skipped) CI still failing after 3 attempts
+- Day 6: **Data models** (skipped) CI still failing after 3 attempts
