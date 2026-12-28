@@ -1,0 +1,15 @@
+{
+  "day": 1,
+  "startedAt": "2026-12-28T21:31:03.950Z",
+  "log": [
+    {
+      "day": 1,
+      "title": "Project kickoff",
+      "note": "Project kickoff",
+      "status": "done",
+      "model": "openai/gpt-oss-120b",
+      "fixed": false,
+      "tokens": 1452
+    }
+  ]
+}

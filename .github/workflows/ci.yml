@@ -1,0 +1,23 @@
+name: ci
+on:
+  push:
+    branches: [testing]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: check
+        shell: bash
+        run: |
+          set -o pipefail
+          bash ci/check.sh 2>&1 | tee /tmp/ci.log || {
+            msg=$(tail -n 40 /tmp/ci.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+            echo "::error::$msg"
+            exit 1
+          }
