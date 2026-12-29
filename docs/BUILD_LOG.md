@@ -18,3 +18,4 @@
 - Day 16: **Filtering UI** (done) Filtering UI [4053 tokens]
 - Day 17: **Frontend polish** (done) Frontend polish [3972 tokens]
 - Day 18: **React setup** (done) React setup [2828 tokens]
+- Day 19: **API client** (done) API client [2898 tokens]
