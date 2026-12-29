@@ -27,3 +27,4 @@
 - Day 25: **Stats component** (done) Stats component [2511 tokens]
 - Day 26: **Loading and errors** (done) Loading and errors [2344 tokens]
 - Day 27: **Animations** (done) Animations [4160 tokens]
+- Day 28: **Bug review** (done) Bug review [3176 tokens]

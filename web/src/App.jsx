@@ -34,8 +34,8 @@ export default function App() {
     <div style={{ padding: '2rem', fontFamily: 'Arial, sans-serif' }}>
       <h1>TaskFlow</h1>
       <Filters status={statusFilter} setStatus={setStatusFilter} />
-      {loading && <p>Loading tasks…</p>}
-      {error && <p style={{ color: 'red' }}>{error}</p>}
+      {loading && <p aria-live="polite">Loading tasks…</p>}
+      {error && <p role="alert" style={{ color: 'red' }}>{error}</p>}
       {!loading && !error && <TaskList status={statusFilter} tasks={tasks} />}
       <Stats />
     </div>
