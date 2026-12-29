@@ -1,9 +1,9 @@
 /*
- * TaskFlow frontend logic - Day 15
+ * TaskFlow frontend logic - Day 16
  *
- * Adds handling for the "Add Task" form and introduces UI actions
- * to change a task's status and delete tasks. These actions call
- * the backend API, then refresh the task list and statistics.
+ * Adds handling for filter buttons: clicking a filter updates the query
+ * parameter `status`, reloads the task list accordingly, and highlights
+ * the active filter button.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -12,6 +12,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const statsContainer = document.getElementById('stats');
     const taskListContainer = document.querySelector('#task-list ul');
     const form = document.getElementById('task-form');
+    const filterSection = document.getElementById('filters');
+    const filterButtons = filterSection.querySelectorAll('button[data-filter]');
 
     // container for form errors
     const errorContainer = document.createElement('div');
@@ -117,11 +119,47 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
-    // Load tasks and stats from backend
+    // Get current filter from URL (default 'all')
+    const getCurrentFilter = () => {
+        const params = new URLSearchParams(window.location.search);
+        const f = params.get('status');
+        return f ? f : 'all';
+    };
+
+    // Update URL query param without reloading the page
+    const setFilterInUrl = (filter) => {
+        const params = new URLSearchParams(window.location.search);
+        if (filter === 'all') {
+            params.delete('status');
+        } else {
+            params.set('status', filter);
+        }
+        const newUrl = `${window.location.pathname}?${params.toString()}`;
+        window.history.replaceState({}, '', newUrl);
+    };
+
+    // Highlight active filter button
+    const updateFilterHighlight = () => {
+        const current = getCurrentFilter();
+        filterButtons.forEach(btn => {
+            if (btn.dataset.filter === current) {
+                btn.classList.add('active-filter');
+            } else {
+                btn.classList.remove('active-filter');
+            }
+        });
+    };
+
+    // Load tasks and stats from backend, applying filter if present
     const loadData = async () => {
         try {
+            const filter = getCurrentFilter();
+            const tasksUrl = filter === 'all'
+                ? `${API_ROOT}/tasks`
+                : `${API_ROOT}/tasks?status=${encodeURIComponent(filter)}`;
+
             const [tasksRes, statsRes] = await Promise.all([
-                fetch(`${API_ROOT}/tasks`),
+                fetch(tasksUrl),
                 fetch(`${API_ROOT}/stats`)
             ]);
 
@@ -134,6 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             renderTasks(Array.isArray(tasks) ? tasks : []);
             renderStats(typeof stats === 'object' && stats !== null ? stats : {});
+            updateFilterHighlight();
         } catch (err) {
             console.error('Failed to load data:', err);
             statsContainer.textContent = 'Failed to load statistics.';
@@ -177,6 +216,16 @@ document.addEventListener('DOMContentLoaded', () => {
             errorContainer.textContent = 'Failed to submit task.';
         }
     };
+
+    // Attach filter button listeners
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const filter = btn.dataset.filter;
+            setFilterInUrl(filter);
+            loadData();
+        });
+    });
 
     form.addEventListener('submit', submitTask);
     loadData();

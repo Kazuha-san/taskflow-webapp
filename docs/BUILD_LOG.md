@@ -15,3 +15,4 @@
 - Day 13: **List tasks in page** (done) List tasks in page [2315 tokens]
 - Day 14: **Add tasks** (done) Add tasks [3200 tokens]
 - Day 15: **Complete and delete** (done) Complete and delete [3730 tokens]
+- Day 16: **Filtering UI** (done) Filtering UI [4053 tokens]
