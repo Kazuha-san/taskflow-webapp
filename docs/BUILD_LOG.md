@@ -25,3 +25,4 @@
 - Day 23: **Item actions** (skipped) CI still failing after 3 attempts
 - Day 24: **Filters component** (done) Filters component [3708 tokens]
 - Day 25: **Stats component** (done) Stats component [2511 tokens]
+- Day 26: **Loading and errors** (done) Loading and errors [2344 tokens]
