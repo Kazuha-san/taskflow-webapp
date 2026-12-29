@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import TaskList from './TaskList';
 import Filters from './Filters';
+import Stats from './Stats';
 
 export default function App() {
   const [statusFilter, setStatusFilter] = useState('all');
@@ -10,6 +11,7 @@ export default function App() {
       <h1>TaskFlow</h1>
       <Filters status={statusFilter} setStatus={setStatusFilter} />
       <TaskList status={statusFilter} />
+      <Stats />
     </div>
   );
 }
