@@ -29,3 +29,4 @@
 - Day 27: **Animations** (done) Animations [4160 tokens]
 - Day 28: **Bug review** (done) Bug review [3176 tokens]
 - Day 29: **Run guide** (done) Run guide [2134 tokens]
+- Day 30: **Final report** (done) Final report [2717 tokens]
