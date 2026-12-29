@@ -16,3 +16,4 @@
 - Day 14: **Add tasks** (done) Add tasks [3200 tokens]
 - Day 15: **Complete and delete** (done) Complete and delete [3730 tokens]
 - Day 16: **Filtering UI** (done) Filtering UI [4053 tokens]
+- Day 17: **Frontend polish** (done) Frontend polish [3972 tokens]
