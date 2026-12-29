@@ -13,3 +13,4 @@
 - Day 11: **HTML structure** (done) HTML structure [3976 tokens]
 - Day 12: **Base styling** (done) Base styling [2561 tokens]
 - Day 13: **List tasks in page** (done) List tasks in page [2315 tokens]
+- Day 14: **Add tasks** (done) Add tasks [3200 tokens]

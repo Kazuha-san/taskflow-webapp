@@ -1,5 +1,5 @@
 {
-  "day": 13,
+  "day": 14,
   "startedAt": "2026-12-28T21:31:03.950Z",
   "log": [
     {
@@ -100,6 +100,15 @@
       "model": "openai/gpt-oss-120b",
       "fixed": false,
       "tokens": 2315
+    },
+    {
+      "day": 14,
+      "title": "Add tasks",
+      "note": "Add tasks",
+      "status": "done",
+      "model": "openai/gpt-oss-120b",
+      "fixed": false,
+      "tokens": 3200
     }
   ]
 }
