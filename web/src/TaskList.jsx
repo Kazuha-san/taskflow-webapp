@@ -2,13 +2,14 @@ import React, { useEffect, useState } from 'react';
 import TaskItem from './TaskItem';
 import { fetchTasks } from './api';
 
-export default function TaskList() {
+export default function TaskList({ status }) {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetchTasks()
+    setLoading(true);
+    fetchTasks(status === 'all' ? undefined : status)
       .then(data => {
         setTasks(data);
         setLoading(false);
@@ -17,7 +18,7 @@ export default function TaskList() {
         setError(err.message);
         setLoading(false);
       });
-  }, []);
+  }, [status]);
 
   if (loading) return <p>Loading tasks...</p>;
   if (error) return <p style={{ color: 'red' }}>Error: {error}</p>;
