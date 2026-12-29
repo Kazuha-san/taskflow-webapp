@@ -224,3 +224,23 @@ section {
         transform: translateY(0);
     }
 }
+
+/* Task form and list */
+header { background: linear-gradient(120deg, #3b2f8f, #c2417a); }
+.task-form { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.task-form input[name="title"], .task-form input[name="description"] { flex: 1 1 14rem; }
+input, select, button { font: inherit; padding: 0.45rem 0.7rem; border: 1px solid #c9c4e8; border-radius: 8px; }
+button { background: #3b2f8f; color: #fff; cursor: pointer; transition: transform 0.15s, filter 0.15s; }
+button:hover { filter: brightness(1.15); }
+button:active { transform: scale(0.96); }
+button.danger { background: #b4235a; }
+.task-list { list-style: none; margin-top: 0.75rem; display: grid; gap: 0.6rem; }
+.task { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; padding: 0.75rem;
+  background: #f6f4ff; border-left: 6px solid #e0a100; border-radius: 8px; animation: enter 0.25s ease-out; }
+.task.priority-high { border-left-color: #c2417a; }
+.task.priority-low { border-left-color: #1f9d72; }
+.task-actions { display: flex; gap: 0.5rem; align-items: center; }
+.empty { margin-top: 0.75rem; opacity: 0.7; }
+.error { color: #b4235a; margin-top: 0.5rem; }
+@keyframes enter { from { opacity: 0; transform: translateY(6px); } }
+.task small { display: block; opacity: 0.75; }

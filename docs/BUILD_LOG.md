@@ -30,3 +30,7 @@
 - Day 28: **Bug review** (done) Bug review [3176 tokens]
 - Day 29: **Run guide** (done) Run guide [2134 tokens]
 - Day 30: **Final report** (done) Final report [2717 tokens]
+
+## Repair after day 30
+
+Days 5-10, 22 and 23 were skipped because checks kept failing, which left the app without its task API and task form. The missing code was added afterwards in a single repair commit, written with AI help outside the 30-day agent run.

@@ -1,43 +1,48 @@
-import React, { useState, useEffect } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
+import TaskForm from './TaskForm';
 import TaskList from './TaskList';
 import Filters from './Filters';
 import Stats from './Stats';
-import { fetchTasks } from './api';
+import { createTask, deleteTask, fetchStats, fetchTasks, updateTask } from './api';
 
 export default function App() {
-  const [statusFilter, setStatusFilter] = useState('all');
+  const [status, setStatus] = useState('all');
   const [tasks, setTasks] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [stats, setStats] = useState({ total: 0, todo: 0, in_progress: 0, done: 0 });
+  const [error, setError] = useState('');
 
-  // Load tasks whenever the filter changes
-  useEffect(() => {
-    let isMounted = true;
-    setLoading(true);
-    setError(null);
-    fetchTasks(statusFilter)
-      .then((data) => {
-        if (isMounted) setTasks(data);
-      })
-      .catch((err) => {
-        if (isMounted) setError(err.message || 'Failed to load tasks');
-      })
-      .finally(() => {
-        if (isMounted) setLoading(false);
-      });
-    return () => {
-      isMounted = false;
-    };
-  }, [statusFilter]);
+  const load = useCallback(async () => {
+    const [list, counts] = await Promise.all([fetchTasks(status), fetchStats()]);
+    setTasks(list);
+    setStats(counts);
+  }, [status]);
+
+  const run = async (action) => {
+    try {
+      await action();
+      await load();
+      setError('');
+      return true;
+    } catch {
+      setError('Something went wrong. Check that the backend is running.');
+      return false;
+    }
+  };
+
+  useEffect(() => { run(async () => {}); }, [load]);
 
   return (
-    <div style={{ padding: '2rem', fontFamily: 'Arial, sans-serif' }}>
-      <h1>TaskFlow</h1>
-      <Filters status={statusFilter} setStatus={setStatusFilter} />
-      {loading && <p aria-live="polite">Loading tasks…</p>}
-      {error && <p role="alert" style={{ color: 'red' }}>{error}</p>}
-      {!loading && !error && <TaskList status={statusFilter} tasks={tasks} />}
-      <Stats />
-    </div>
+    <>
+      <header><h1>TaskFlow</h1></header>
+      <Stats stats={stats} />
+      <section><TaskForm onAdd={(task) => run(() => createTask(task))} /></section>
+      <section>
+        <Filters status={status} setStatus={setStatus} />
+        {error && <p role="alert" className="error">{error}</p>}
+        <TaskList tasks={tasks}
+          onStatus={(id, value) => run(() => updateTask(id, { status: value }))}
+          onDelete={(id) => run(() => deleteTask(id))} />
+      </section>
+    </>
   );
 }

@@ -1,20 +1,22 @@
 import React from 'react';
 
-export default function TaskItem({ task }) {
-  const formattedDate = task.due_date
-    ? new Date(task.due_date).toLocaleDateString(undefined, {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-      })
-    : '';
-
+export default function TaskItem({ task, onStatus, onDelete }) {
   return (
-    <tr role="row">
-      <td>{task.title}</td>
-      <td>{task.priority}</td>
-      <td>{task.status}</td>
-      <td>{formattedDate}</td>
-    </tr>
+    <li className={`task priority-${task.priority.toLowerCase()}`}>
+      <div>
+        <strong>{task.title}</strong>
+        {task.description && <p>{task.description}</p>}
+        <small>{task.priority} priority{task.due_date ? ` · due ${task.due_date}` : ''}</small>
+      </div>
+      <div className="task-actions">
+        <select aria-label={`Status of ${task.title}`} value={task.status}
+          onChange={(e) => onStatus(task.id, e.target.value)}>
+          <option>Todo</option>
+          <option>In-Progress</option>
+          <option>Done</option>
+        </select>
+        <button type="button" className="danger" onClick={() => onDelete(task.id)}>Delete</button>
+      </div>
+    </li>
   );
 }

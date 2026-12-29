@@ -6,7 +6,7 @@ The project demonstrates how to create a full‑stack app using **FastAPI** with
 ## What the app does
 - Create, view, edit, and delete tasks.
 - Assign priority, status, and optional due dates.
-- Filter tasks and view simple statistics (e.g., overdue count).
+- Filter tasks and view counts by status.
 - Runs entirely in the browser on `localhost`.
 
 ## Requirements
