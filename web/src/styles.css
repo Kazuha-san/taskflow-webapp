@@ -155,6 +155,14 @@ section {
     opacity: 0;
     transform: translateY(10px);
     animation: taskEnter 300ms forwards;
+    /* added transition for hover/focus effects */
+    transition: background var(--transition-speed) ease, transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+.task-item:hover {
+    background: var(--color-primary-light);
+}
+.task-item:focus-within {
+    box-shadow: 0 0 0 3px rgba(74,144,226,0.3);
 }
 .task-item .meta {
     display: flex;

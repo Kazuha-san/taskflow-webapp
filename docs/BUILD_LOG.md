@@ -26,3 +26,4 @@
 - Day 24: **Filters component** (done) Filters component [3708 tokens]
 - Day 25: **Stats component** (done) Stats component [2511 tokens]
 - Day 26: **Loading and errors** (done) Loading and errors [2344 tokens]
+- Day 27: **Animations** (done) Animations [4160 tokens]
