@@ -20,3 +20,4 @@
 - Day 18: **React setup** (done) React setup [2828 tokens]
 - Day 19: **API client** (done) API client [2898 tokens]
 - Day 20: **Theme in React** (done) Theme in React [4195 tokens]
+- Day 21: **Task list component** (done) Task list component [2480 tokens]
