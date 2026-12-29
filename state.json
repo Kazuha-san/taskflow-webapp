@@ -1,14 +1,16 @@
 {
   "open": {
-    "day": 22,
-    "task": "Create TaskForm and use it in App to add tasks. Required: a form with input name=\"title\" and a button type=\"submit\"; other fields have valid defaults; a new task title appears in the list at once and after reload.",
+    "day": 23,
+    "task": "Create TaskForm and use it in App to add tasks. Required: a form with input name=\"title\" and a button type=\"submit\"; other fields have valid defaults; a new task title appears in the list at once and after reload. AND Add status change and delete to TaskItem, wired through TaskList and App.",
     "write": [
       "web/src/TaskForm.jsx",
-      "web/src/App.jsx"
+      "web/src/App.jsx",
+      "web/src/TaskItem.jsx",
+      "web/src/TaskList.jsx"
     ],
-    "error": "on3.12/site-packages/playwright/_impl/utils/zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.TimeoutError: Locator.wait_for: Timeout 10000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"e2e task 1798509709\").first to be visible\n\n\u001b[33mThe CJS build of Vite's Node API is deprecated. See https://vitejs.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.\u001b[39m\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v5.2.8\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m222\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\nINFO:     Started server process [2526]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\nINFO:     127.0.0.1:55278 - \"GET /api/health HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:57524 - \"GET /tasks HTTP/1.1\" 404 Not Found\nINFO:     127.0.0.1:57530 - \"GET /tasks HTTP/1.1\" 404 Not Found\nINFO:     127.0.0.1:57530 - \"OPTIONS /tasks HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:57524 - \"POST /tasks HTTP/1.1\" 404 Not Found\n"
+    "error": "on3.12/site-packages/playwright/_impl/utils/zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.TimeoutError: Locator.wait_for: Timeout 10000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"e2e task 1798510072\").first to be visible\n\n\u001b[33mThe CJS build of Vite's Node API is deprecated. See https://vitejs.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.\u001b[39m\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v5.2.8\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m195\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\nINFO:     Started server process [2304]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\nINFO:     127.0.0.1:47220 - \"GET /api/health HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:60378 - \"GET /tasks HTTP/1.1\" 404 Not Found\nINFO:     127.0.0.1:60390 - \"GET /tasks HTTP/1.1\" 404 Not Found\nINFO:     127.0.0.1:60390 - \"OPTIONS /tasks HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:60378 - \"POST /tasks HTTP/1.1\" 404 Not Found\n"
   },
-  "day": 22,
+  "day": 23,
   "startedAt": "2026-12-28T21:31:03.950Z",
   "log": [
     {
@@ -186,6 +188,12 @@
     {
       "day": 22,
       "title": "Task form component",
+      "status": "skipped",
+      "note": "CI still failing after 3 attempts"
+    },
+    {
+      "day": 23,
+      "title": "Item actions",
       "status": "skipped",
       "note": "CI still failing after 3 attempts"
     }
