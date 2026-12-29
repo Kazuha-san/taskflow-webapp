@@ -1,5 +1,5 @@
 {
-  "day": 17,
+  "day": 18,
   "startedAt": "2026-12-28T21:31:03.950Z",
   "log": [
     {
@@ -136,6 +136,16 @@
       "model": "openai/gpt-oss-120b",
       "fixed": false,
       "tokens": 3972
+    },
+    {
+      "day": 18,
+      "title": "React setup",
+      "note": "React setup",
+      "status": "done",
+      "model": "openai/gpt-oss-120b",
+      "fixed": true,
+      "tokens": 2828,
+      "lesson": "ile:///home/runner/work/taskflow-webapp/taskflow-webapp/web/node_modules/rollup/dist/es/shared/node-entry.js:24041:24)\n    at file:///home/runner/work/taskflow-webapp/taskflow-webapp/web/node_modules/rollup/dist/es/shared/node-entry.js:24001:26\u001b[39m\n"
     }
   ]
 }

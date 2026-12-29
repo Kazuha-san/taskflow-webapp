@@ -36,7 +36,12 @@ The project demonstrates how to create a full stack app using **FastAPI** with *
 > python -m http.server 5500
 > ```
 
-*Future steps will add the frontend and database migrations.*
+> **React Frontend (Day 18+)**
+> ```
+> cd web
+> npm install
+> npm run dev
+> ```
 
 ---
 
