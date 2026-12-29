@@ -1,47 +1,48 @@
 # TaskFlow Webapp
 
 **TaskFlow** is a lightweight task‑tracker web application built day‑by‑day.  
-The project demonstrates how to create a full stack app using **FastAPI** with **SQLite** for the backend, then plain **HTML/CSS**, and finally a modern **React** frontend built with **Vite**.
+The project demonstrates how to create a full‑stack app using **FastAPI** with **SQLite** for the backend and a modern **React** frontend built with **Vite**.
 
-## Stack Overview
-| Layer | Technology |
-|-------|------------|
-| Backend API | FastAPI (Python) |
-| Database | SQLite |
-| Static UI (early phases) | HTML + CSS |
-| Modern UI (later phases) | React (TypeScript) + Vite |
-| Development | Python 3.11, Node 20, pip, npm |
+## What the app does
+- Create, view, edit, and delete tasks.
+- Assign priority, status, and optional due dates.
+- Filter tasks and view simple statistics (e.g., overdue count).
+- Runs entirely in the browser on `localhost`.
 
-## Development Phases
-| Days | Focus |
-|------|-------|
-| **4‑10** | FastAPI backend skeleton, SQLite data layer, CRUD endpoints |
-| **11‑17** | Plain HTML/CSS static pages that consume the API |
-| **18‑26** | React frontend with Vite, UI components, theming |
-| **27‑30** | Polishing, documentation, final run guide |
+## Requirements
+- **Git**  
+- **Python 3.12**  
+- **Node 22** (includes npm)  
 
-> The app runs **only on localhost**. No authentication, deployment, or external services are promised at this stage.
+## Quick start
 
-## How to Run
-> **Backend**
-> ```
-> cd backend
-> pip install -r requirements.txt
-> uvicorn main:app --reload
-> ```
+```bash
+# clone the repository
+git clone https://github.com/Kazuha-san/taskflow-webapp.git
+cd taskflow-webapp
+```
 
-> **Frontend**
-> ```
-> cd frontend
-> python -m http.server 5500
-> ```
+### Terminal 1 – Backend
+```bash
+cd backend
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
 
-> **React Frontend (Day 18+)**
-> ```
-> cd web
-> npm install
-> npm run dev
-> ```
+The FastAPI server will start at `http://127.0.0.1:8000`.
+
+### Terminal 2 – Frontend (React)
+```bash
+cd web
+npm install
+npm run dev
+```
+
+The React development server will be available at **http://localhost:5173**.
+
+Open the URL in your browser to use TaskFlow.
+
+For more build details see the [build log](docs/BUILD_LOG.md).
 
 ---
 
